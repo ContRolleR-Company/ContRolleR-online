@@ -1,122 +1,81 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Условия использования — ContRolleR</title>
-<meta name="description" content="Условия использования приложения ContRolleR для Windows.">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    color: #FFFFFF;
-    background: linear-gradient(135deg, #1A0F2E 0%, #2E1A3F 55%, #3E2260 100%);
-    background-attachment: fixed;
-    min-height: 100vh;
-  }
-  header {
-    background: #1E1230;
-    padding: 18px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    border-bottom: 1px solid #5B3FA8;
-  }
-  .logo {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #B388FF;
-    text-decoration: none;
-  }
-  nav a {
-    color: #C0B0E0;
-    text-decoration: none;
-    margin-left: 22px;
-    font-size: 15px;
-    transition: color .15s;
-  }
-  nav a:hover { color: #B388FF; }
-  main { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
-  h1 {
-    font-size: 34px;
-    margin-bottom: 6px;
-    color: #FFFFFF;
-  }
-  h1 .accent { color: #B388FF; }
-  h2 {
-    font-size: 22px;
-    margin: 34px 0 12px;
-    color: #B388FF;
-  }
-  p, li { font-size: 16px; line-height: 1.7; color: #C0B0E0; }
-  ul { padding-left: 22px; margin: 10px 0; }
-  li { margin-bottom: 8px; }
-  li strong, p strong { color: #FFFFFF; }
-  .card {
-    background: #2A1A45;
-    border: 1px solid #5B3FA8;
-    border-radius: 14px;
-    padding: 26px 28px;
-    margin: 18px 0;
-  }
-  a { color: #B388FF; }
-  .badge {
-    display: inline-block;
-    background: #5B3FA8;
-    color: #FFFFFF;
-    border-radius: 20px;
-    padding: 5px 14px;
-    font-size: 13px;
-    margin: 4px 6px 4px 0;
-  }
-  footer {
-    text-align: center;
-    padding: 26px;
-    color: #C0B0E0;
-    font-size: 14px;
-    border-top: 1px solid #5B3FA8;
-    background: #1E1230;
-  }
-  footer a { color: #B388FF; text-decoration: none; }
-</style>
-</head>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Условия использования — ContRolleR</title><link rel="stylesheet" href="styles.css"></head>
 <body>
 <header>
-  <a class="logo" href="index.html">ContRolleR</a>
-  <nav><a href="index.html">Главная</a><a href="privacy.html">Политика конфиденциальности</a>
-</header>
-<main>
-  <h1>Условия использования</h1>
-  <p>Действует с 3 декабря 2026 года. Используя приложение ContRolleR, вы соглашаетесь с этими условиями.</p>
-
-  <h2>1. Что такое ContRolleR</h2>
-  <p>ContRolleR — настольное приложение для Windows: игровой хаб, который показывает вашу библиотеку Steam, позволяет управлять воспроизведением музыки, смотреть погоду и хранить профиль в облаке через вход Google или Яндекс.</p>
-
-  <h2>2. Аккаунт</h2>
-  <p>Вход в приложение выполняется через аккаунт Google или Яндекс. Вы отвечаете за сохранность своего аккаунта и не передаёте доступ к нему третьим лицам.</p>
-
-  <h2>3. Правила использования</h2>
-  <ul>
-    <li>Не используйте приложение для нарушения законов или прав других лиц.</li>
-    <li>Не пытайтесь получить несанкционированный доступ к сервису или данным других пользователей.</li>
-    <li>Не используйте приложение способами, которые могут нарушить его работу для других пользователей.</li>
-  </ul>
-
-  <h2>4. Ответственность</h2>
-  <p>Приложение предоставляется «как есть». Мы не гарантируем непрерывную работу сервиса и не несём ответственности за косвенные убытки, возникшие в связи с использованием приложения, в пределах, допускаемых законом.</p>
-
-  <h2>5. Изменение условий</h2>
-  <p>Мы можем обновлять эти условия. Актуальная версия всегда доступна на этой странице. Продолжение использования приложения после обновления означает согласие с новой версией.</p>
-
-  <h2>6. Контакты</h2>
-  <p>По всем вопросам: controllercomany@gmail.com</p>
-</main>
-
+  <div class="brand">
+    <img src="assets/logo.png" alt="CRR" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+    <span class="brand-fallback">CRR</span>
+    ContRolleR
+  </div>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="download.html">Скачать</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="terms.html">Условия использования</a>
   </nav>
 </header>
-<footer>© 2026 ContRolleR. Все права защищены. По вопросам поддержки: <a href="mailto:controllercomany@gmail.com">controllercomany@gmail.com</a></footer>
-</body>
-</html>
+<main>
+
+<div class="doc page">
+  <h1>Условия использования</h1>
+  <p class="meta">Действуют с 10 декабря 2026 года</p>
+
+  <h2>1. Что такое ContRolleR</h2>
+  <p>ContRolleR — бесплатное настольное приложение для Windows, объединяющее библиотеку Steam,
+     музыкальные функции, погоду, таймер и облачный профиль в одном окне. Скачивая и запуская
+     приложение, вы соглашаетесь с настоящими условиями.</p>
+
+  <h2>2. Лицензия</h2>
+  <ul>
+    <li>Приложение предоставляется бесплатно для личного, некоммерческого использования.</li>
+    <li>Разрешается устанавливать приложение на неограниченное число собственных компьютеров и передавать
+        его знакомым, пока распространение остаётся бесплатным и сопровождается ссылкой на оригинальный релиз.</li>
+    <li>Запрещается продавать приложение, выдавать его за собственную разработку, а также встраивать
+        в платные сборки без разрешения автора.</li>
+  </ul>
+
+  <h2>3. Ключ Steam Web API</h2>
+  <p>Вы используете собственный ключ API (или собственный SteamID), полученный на
+     steamcommunity.com/dev/apikey. Ответственность за сохранность ключа — на вас:
+     не публикуйте его и не передавайте другим. Если ключ засветился, отзовите его кнопкой
+     Regenerate на той же странице Steam. Приложение не продаёт и не передаёт ваш ключ третьим лицам.</p>
+
+  <h2>4. Облачные сервисы и аккаунты</h2>
+  <p>Вход через Яндекс и Google, а также облачное сохранение выполняются через ваши личные аккаунты.
+     Вы отвечаете за соблюдение правил этих сервисов и за то, кому разрешаете доступ.
+     Отозвать доступ можно в любой момент в настройках Яндекс ID или аккаунта Google.</p>
+
+  <h2>5. Обновления</h2>
+  <p>Приложение проверяет наличие новых версий через GitHub Releases. Установка обновлений
+     добровольна; обновление может изменять или удалять отдельные функции.</p>
+
+  <h2>6. Отказ от гарантий</h2>
+  <p>Приложение предоставляется «как есть», без каких-либо гарантий. Мы не гарантируем
+     бесперебойную работу внешних сервисов (Steam, облачных хранилищ, сервиса погоды) и не несём
+     ответственности за возможные сбои, потерю кэша или данных в сторонних сервисах.</p>
+
+  <h2>7. Ограничение ответственности</h2>
+  <p>В пределах, допускаемых законом, автор не отвечает за прямой или косвенный ущерб, возникший
+     в связи с использованием или невозможностью использования приложения.</p>
+
+  <h2>8. Не аффилированность</h2>
+  <p>ContRolleR не связан с Valve, Steam, Яндексом, Google и иными упомянутыми компаниями.
+     Названия продуктов и сервисов принадлежат их владельцам.</p>
+
+  <h2>9. Прекращение использования</h2>
+  <p>Вы можете перестать пользоваться приложением в любой момент, просто удалив его и папку
+     локальных данных <code>%APPDATA%\ContRolleR</code>. При серьёзном нарушении этих условий
+     право на использование может быть прекращено.</p>
+
+  <h2>10. Изменения условий</h2>
+  <p>Актуальная редакция всегда доступна на этой странице; продолжение использования после
+     обновления означает согласие с новой редакцией.</p>
+
+  <h2>11. Контакты</h2>
+  <p>Вопросы по условиям: <b>controllercompany@gmail.com</b>.</p>
+</div>
+</main>
+<footer>© 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a></footer>
+</body></html>
