@@ -1,122 +1,58 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ContRolleR — игровой хаб для Windows</title>
-<meta name="description" content="ContRolleR — настольное приложение для Windows: библиотека Steam с обложками, музыка, погода, облако прогресса и вход через Google или Яндекс.">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-    color: #FFFFFF;
-    background: linear-gradient(135deg, #1A0F2E 0%, #2E1A3F 55%, #3E2260 100%);
-    background-attachment: fixed;
-    min-height: 100vh;
-  }
-  header {
-    background: #1E1230;
-    padding: 18px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    border-bottom: 1px solid #5B3FA8;
-  }
-  .logo {
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #B388FF;
-    text-decoration: none;
-  }
-  nav a {
-    color: #C0B0E0;
-    text-decoration: none;
-    margin-left: 22px;
-    font-size: 15px;
-    transition: color .15s;
-  }
-  nav a:hover { color: #B388FF; }
-  main { max-width: 860px; margin: 0 auto; padding: 40px 24px 60px; }
-  h1 {
-    font-size: 34px;
-    margin-bottom: 6px;
-    color: #FFFFFF;
-  }
-  h1 .accent { color: #B388FF; }
-  h2 {
-    font-size: 22px;
-    margin: 34px 0 12px;
-    color: #B388FF;
-  }
-  p, li { font-size: 16px; line-height: 1.7; color: #C0B0E0; }
-  ul { padding-left: 22px; margin: 10px 0; }
-  li { margin-bottom: 8px; }
-  li strong, p strong { color: #FFFFFF; }
-  .card {
-    background: #2A1A45;
-    border: 1px solid #5B3FA8;
-    border-radius: 14px;
-    padding: 26px 28px;
-    margin: 18px 0;
-  }
-  a { color: #B388FF; }
-  .badge {
-    display: inline-block;
-    background: #5B3FA8;
-    color: #FFFFFF;
-    border-radius: 20px;
-    padding: 5px 14px;
-    font-size: 13px;
-    margin: 4px 6px 4px 0;
-  }
-  footer {
-    text-align: center;
-    padding: 26px;
-    color: #C0B0E0;
-    font-size: 14px;
-    border-top: 1px solid #5B3FA8;
-    background: #1E1230;
-  }
-  footer a { color: #B388FF; text-decoration: none; }
-</style>
-</head>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ContRolleR — игровой хаб для Windows</title><link rel="stylesheet" href="styles.css"></head>
 <body>
 <header>
-  <a class="logo" href="index.html">ContRolleR</a>
-  <nav><a href="privacy.html">Политика конфиденциальности</a><a href="terms.html">Условия использования</a>
-</header>
-<main>
-  <h1>ContRolleR — <span class="accent">игровой хаб</span> для вашего ПК</h1>
-  <p>ContRolleR — это настольное приложение для Windows, которое собирает всё игровое и музыкальное в одном окне: ваша библиотека Steam с обложками и часами игры, управление музыкой, погода за окном и облачный профиль. Работает на компьютере, а не на телефоне.</p>
-
-  <div class="card">
-    <h2>Что умеет ContRolleR</h2>
-    <ul>
-      <li><strong>Библиотека Steam.</strong> Приложение само находит Steam на вашем компьютере и показывает все ваши игры: обложки, наигранные часы, статус «установлена / не установлена». Запуск и установка — прямо из окна ContRolleR.</li>
-      <li><strong>Случайная игра.</strong> Не знаете, во что поиграть? Нажмите одну кнопку — приложение выберет игру из вашей библиотеки за вас.</li>
-      <li><strong>Музыка.</strong> Видно, что играет прямо сейчас (работает с Яндекс Музыкой и другими плеерами), и можно управлять воспроизведением: пауза, вперёд, назад — не переключая окно.</li>
-      <li><strong>Погода.</strong> Актуальная погода на отдельной вкладке.</li>
-      <li><strong>Аккаунт и облако.</strong> Вход через Google или Яндекс, аватар и профиль. Прогресс (профиль и выбранная тема) сохраняется в облако — на другом компьютере всё откроется как дома.</li>
-      <li><strong>Темы оформления.</strong> Несколько палитр, включая тёмно-фиолетовую и переливающуюся RGB — тема применяется сразу и сохраняется.</li>
-      <li><strong>Обновления.</strong> Приложение само сообщает о новых версиях.</li>
-    </ul>
+  <div class="brand">
+    <img src="assets/logo.png" alt="CRR" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+    <span class="brand-fallback">CRR</span>
+    ContRolleR
   </div>
-
-  <h2>Конфиденциальность</h2>
-  <p>Мы уважаем вашу приватность: при входе приложение запрашивает только имя, адрес электронной почты и аватар вашего аккаунта Google (или Яндекса). Прогресс хранится в закрытой папке приложения в вашем облаке — мы не имеем доступа к вашим файлам. Полный список — в <a href="privacy.html">Политике конфиденциальности</a>.</p>
-
-  <h2>Документы</h2>
-  <ul>
-    <li><a href="privacy.html">Политика конфиденциальности</a></li>
-    <li><a href="terms.html">Условия использования</a></li>
-  </ul>
-</main>
-
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="download.html">Скачать</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="terms.html">Условия использования</a>
   </nav>
 </header>
-<footer>© 2026 ContRolleR. Все права защищены. По вопросам поддержки: <a href="mailto:controllercomany@gmail.com">controllercomany@gmail.com</a></footer>
-</body>
-</html>
+<main>
+
+<div class="hero">
+  <h1>ContRolleR — <span>игровой хаб</span> для вашего ПК</h1>
+  <p>Настольное приложение для Windows, которое собирает всё игровое и музыкальное
+     в одном окне: библиотека Steam с обложками и часами, управление музыкой,
+     погода за окном и облачный профиль. Работает на компьютере, а не на телефоне.</p>
+  <a class="btn" href="download.html">Скачать для Windows<small>Бесплатно · Windows 10/11 · ~76 МБ</small></a>
+</div>
+
+<h2>Что умеет ContRolleR</h2>
+<div class="grid">
+<div class="card"><h3>Библиотека Steam</h3><p>Приложение само находит Steam на компьютере и показывает все твои игры: обложки, наигранные часы, статус «установлена / не установлена». Запуск и установка — прямо из окна ContRolleR.</p></div>
+<div class="card"><h3>Случайная игра</h3><p>Не знаешь, во что поиграть? Одна кнопка — и приложение выбирает игру из твоей библиотеки за тебя. Не подошла — жми «Другая».</p></div>
+<div class="card"><h3>Музыка</h3><p>Видно, что играет прямо сейчас (Яндекс Музыка и другие плееры), и можно управлять воспроизведением — пауза, вперёд, назад — не переключая окна.</p></div>
+<div class="card"><h3>Погода</h3><p>Актуальная погода на отдельной вкладке: температура, осадки и прогноз, чтобы спланировать день.</p></div>
+<div class="card"><h3>Друзья</h3><p>Ближайший круг: кто в сети и чем занят — без лишних окон и уведомлений.</p></div>
+<div class="card"><h3>Таймер</h3><p>Встроенный таймер сессии: засекай время игры или работы и не теряй счёт.</p></div>
+<div class="card"><h3>Аккаунт и облако</h3><p>Вход через Google или Яндекс, аватар и профиль. Прогресс (профиль и выбранная тема) сохраняется в облако — на другом компьютере всё откроется как дома.</p></div>
+<div class="card"><h3>Темы оформления</h3><p>Девять палитр — от классической тёмной до переливающейся RGB, Огня, Льда, Изумруда, Заката и Авроры. Тема применяется сразу и сохраняется.</p></div>
+<div class="card"><h3>Обновления</h3><p>Приложение само сообщает о новых версиях — ничего искать и переустанавливать не нужно.</p></div>
+</div>
+
+<h2>Чем помогает</h2>
+<div class="why"><ul>
+<li><b>Одно окно вместо десяти</b> — библиотека игр, музыка, погода и таймер больше не разбросаны по вкладкам браузера и отдельным программам — всё собрано в одном хабе.</li>
+<li><b>Решает «во что поиграть»</b> — кнопка случайной игры выбирает из твоей же библиотеки — никакой прокрутки списка в поисках варианта.</li>
+<li><b>Бережёт время на входе</b> — профиль, тема и настройки подтягиваются из облака, поэтому на новом компьютере ContRolleR выглядит как дома за пару секунд.</li>
+<li><b>Не мешает игре</b> — работает на компьютере, а не на телефоне: запуск и установка игр — в два клика, переключение музыки — без ухода из приложения.</li>
+<li><b>Подстраивается под тебя</b> — девять тем оформления, включая живую RGB-палитру, — интерфейс остаётся приятным для глаз и днём, и ночью.</li>
+</ul></div>
+
+<div class="cta">
+  <h2>Готов попробовать?</h2>
+  <p>Скачай архив, распакуй и запусти — установка не требуется.</p>
+  <a class="btn" href="download.html">Перейти к скачиванию</a>
+</div>
+</main>
+<footer>© 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a></footer>
+</body></html>
