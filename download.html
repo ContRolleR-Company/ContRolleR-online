@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Скачать ContRolleR</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header>
+  <div class="brand">
+    <img src="assets/logo.png" alt="CRR" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+    <span class="brand-fallback">CRR</span>
+    ContRolleR
+  </div>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="download.html">Скачать</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="terms.html">Условия использования</a>
+  </nav>
+</header>
+<main>
+
+<div class="page">
+  <h1>Скачать ContRolleR</h1>
+  <p class="sub">Только для Windows. Бесплатно, без регистрации и установки.</p>
+</div>
+
+<div class="card" style="margin-bottom:26px">
+  <p><b>Системные требования:</b> Windows 10 или 11 (64-бит) · размер архива ~76 МБ ·
+  установка не требуется — приложение запускается сразу из распакованной папки.</p>
+</div>
+
+<p style="text-align:center;margin:26px 0">
+  <a class="btn" href="https://github.com/controller-company/ContRolleR/releases/latest">
+  Скачать .zip с последней версией<small>GitHub Releases · ContRolleR_1.7.1.zip</small></a>
+</p>
+
+<h2>Как установить — 4 шага</h2>
+<ol class="steps">
+  <li><b>Скачай архив.</b> Нажми кнопку выше — откроется страница релизов GitHub. Кликни на <code>.zip</code> в списке Assets, файл сохранится в «Загрузки».</li>
+  <li><b>Распакуй.</b> Правый клик по архиву → «Извлечь всё…» → выбери любую папку (например, на рабочем столе). Не запускай приложение прямо внутри архива — сначала извлеки.</li>
+  <li><b>Запусти.</b> Открой папку и дважды кликни <code>ContRolleR.exe</code>. Устанавливать ничего не нужно.</li>
+  <li><b>Разреши запуск (один раз).</b> Windows SmartScreen может спросить: «Система Windows защитила ваш компьютер». Это стандартная проверка для приложений, у которых пока нет цифровой подписи. Нажми <b>«Подробнее» → «Выполнить в любом случае»</b>.</li>
+</ol>
+
+<div class="warn"><b>Если антивирус ругается:</b> это ложное срабатывание, типичное для новых программ на Python. Добавь папку с приложением в исключения антивируса — и запуск пройдёт спокойно.</div>
+
+<h2>Если .exe не запускается: вариант с Python</h2>
+<p>Обычно он не нужен — архив уже содержит готовое приложение. Но если .exe заблокирован
+   или не стартует, ContRolleR можно запустить из исходников:</p>
+<ol class="steps">
+  <li>Установи Python с <b>python.org</b> (версия 3.10 или новее). На первом экране установщика обязательно поставь галочку <b>«Add python.exe to PATH»</b>.</li>
+  <li>Открой командную строку (Win+R → <code>cmd</code>) и выполни:<br><code>pip install flet winsdk</code></li>
+  <li>Скачай файлы проекта с GitHub (кнопка «Code → Download ZIP»), распакуй и в командной строке перейди в папку проекта:<br><code>cd путь\к\папке\my_app</code></li>
+  <li>Запусти:<br><code>python main.py</code></li>
+</ol>
+
+<div class="tip"><b>Куда сохраняются данные:</b> настройки, профиль и кэш лежат в папке
+<code>%APPDATA%\ContRolleR</code> — при обновлении или переносе на другой компьютер данные не теряются.</div>
+</main>
+<footer>© 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a></footer>
+</body></html>
