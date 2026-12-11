@@ -4,70 +4,120 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Скачать ContRolleR</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Скачать ContRolleR бесплатно для Windows 10/11. Архив .zip с последней версией с GitHub Releases.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%237c3aed%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2241%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2221%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3ECRR%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:#16111f;color:#e9e4f5;line-height:1.65;
+  min-height:100vh;position:relative;
+}
+/* узор + свечения */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.02) 0 1px, transparent 1px 26px);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(700px 420px at 12% -5%, rgba(124,58,237,.20), transparent 65%),
+    radial-gradient(800px 500px at 95% 105%, rgba(168,85,247,.13), transparent 65%);
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(22,17,31,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.header-inner{max-width:1000px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-weight:700;font-size:1.15rem}
+.brand .logo{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 0 14px rgba(124,58,237,.45)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#cfc7e6;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:.92rem;transition:.2s}
+nav a:hover{color:#fff;background:rgba(124,58,237,.22)}
+nav a.active{color:#fff;background:rgba(124,58,237,.3)}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:44px 22px 30px}
+h1{font-size:2rem;line-height:1.25;margin-bottom:10px}
+h1 .accent{color:#a78bfa}
+.sub{color:#b6adc9;font-size:1.05rem;margin-bottom:26px}
+h2{font-size:1.4rem;margin:38px 0 14px;color:#fff}
+h3{font-size:1.06rem;margin:0 0 8px;color:#c4b5fd}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+.card p{color:#d8d2e8}
+p{margin:0 0 12px;color:#d8d2e8}
+ul,ol{margin:0 0 14px 22px}
+li{margin-bottom:8px;color:#d8d2e8}
+b{color:#fff}
+a{color:#b9a4f5}
+a:hover{color:#d4c6ff}
+code{background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.25);border-radius:6px;padding:2px 7px;font-size:.9em;font-family:Consolas,monospace;color:#d9ccff}
+.btn-wrap{text-align:center;margin:30px 0}
+.btn{
+  display:inline-block;padding:16px 34px;border-radius:12px;text-decoration:none;
+  font-size:1.12rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#7c3aed,#a855f7);
+  box-shadow:0 6px 24px rgba(124,58,237,.4);
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,58,237,.55)}
+.btn small{display:block;font-weight:400;font-size:.8rem;opacity:.85;margin-top:4px}
+.note{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:16px 20px;margin:18px 0}
+.note b{color:#fcd34d}
+.center{text-align:center;color:#b6adc9}
+footer{
+  position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.07);
+  padding:22px;text-align:center;color:#8f86a8;font-size:.88rem;
+}
+footer a{color:#b9a4f5;text-decoration:none}
+footer a:hover{color:#d4c6ff}
+@media(max-width:640px){
+  h1{font-size:1.5rem}
+  .header-inner{justify-content:center}
+  main{padding:30px 16px}
+}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <div class="logo">
-      <span class="logo-badge">CRR</span>
-      <span class="logo-text">ContRolleR</span>
-    </div>
-    <nav class="nav">
-      <a href="index.html">Главная</a>
-      <a href="download.html" class="active">Скачать</a>
-      <a href="privacy.html">Политика конфиденциальности</a>
-      <a href="terms.html">Условия использования</a>
-    </nav>
-  </div>
-</header>
+<header><div class="header-inner">
+<a class="brand" href="index.html"><span class="logo">CRR</span>ContRolleR</a>
+<nav>
+<a href="index.html">Главная</a>
+<a class="active" href="download.html">Скачать</a>
+<a href="privacy.html">Политика конфиденциальности</a>
+<a href="terms.html">Условия использования</a>
+</nav>
+</div></header>
 
-<main class="wrap page">
-  <section class="hero">
-    <h1>Скачать ContRolleR</h1>
-    <p class="sub">Только для Windows. Бесплатно, без регистрации и установки.</p>
-  </section>
+<main>
+<h1>Скачать <span class="accent">ContRolleR</span></h1>
+<p class="sub">Только для Windows. Бесплатно, без регистрации и установки.</p>
+<div class="card"><p><b>Системные требования:</b> Windows 10 или 11 (64-бит) · размер архива ~76 МБ · установка не требуется — приложение запускается сразу из распакованной папки.</p></div>
 
-  <div class="card sysreq">
-    <p><b>Системные требования:</b> Windows 10 или 11 (64-бит) · размер архива ~76 МБ · установка не требуется — приложение запускается сразу из распакованной папки.</p>
-  </div>
+<div class="btn-wrap"><a class="btn" href="https://github.com/controller-company/ContRolleR-Online-Game/releases/latest/download/ContRolleR.zip">Скачать .zip с последней версией<small>GitHub Releases · ContRolleR.zip · v1.8.0</small></a></div>
 
-  <p class="download-center">
-    <a class="btn btn-big" href="https://github.com/controller-company/ContRolleR-Online-Game/releases/latest/download/ContRolleR.zip">
-      Скачать .zip с последней версией<small>GitHub Releases · ContRolleR.zip · v1.8.0</small>
-    </a>
-  </p>
+<h2>Как установить — 4 шага</h2>
+<ol>
+<li><b>Скачай архив.</b> Нажми кнопку выше — архив сразу скачается в папку «Загрузки».</li>
+<li><b>Распакуй.</b> Правый клик по архиву → «Извлечь всё…» → выбери любую папку (например, на рабочем столе). Не запускай приложение прямо внутри архива — сначала извлеки.</li>
+<li><b>Запусти.</b> Открой папку и дважды кликни <code>ContRolleR.exe</code>. Устанавливать ничего не нужно.</li>
+<li><b>Разреши запуск (один раз).</b> Windows SmartScreen может спросить: «Система Windows защитила ваш компьютер». Это стандартная проверка для приложений, у которых пока нет цифровой подписи. Нажми «Подробнее» → «Выполнить в любом случае».</li>
+</ol>
+<div class="note"><b>Если антивирус ругается:</b> это ложное срабатывание, типичное для новых программ на Python. Добавь папку с приложением в исключения антивируса — и запуск пройдёт спокойно.</div>
 
-  <section class="section">
-    <h2>Как установить — 4 шага</h2>
-    <ol class="steps">
-      <li><b>Скачай архив.</b> Нажми кнопку выше — архив сразу скачается в папку «Загрузки».</li>
-      <li><b>Распакуй.</b> Правый клик по архиву → «Извлечь всё…» → выбери любую папку (например, на рабочем столе). Не запускай приложение прямо внутри архива — сначала извлеки.</li>
-      <li><b>Запусти.</b> Открой папку и дважды кликни <code>ContRolleR.exe</code>. Устанавливать ничего не нужно.</li>
-      <li><b>Разреши запуск (один раз).</b> Windows SmartScreen может спросить: «Система Windows защитила ваш компьютер». Это стандартная проверка для приложений, у которых пока нет цифровой подписи. Нажми «Подробнее» → «Выполнить в любом случае».</li>
-    </ol>
-    <div class="warn">
-      <b>Если антивирус ругается:</b> это ложное срабатывание, типичное для новых программ на Python. Добавь папку с приложением в исключения антивируса — и запуск пройдёт спокойно.
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Если .exe не запускается: вариант с Python</h2>
-    <p>Обычно он не нужен — архив уже содержит готовое приложение. Но если .exe заблокирован или не стартует, ContRolleR можно запустить из исходников:</p>
-    <ol class="steps">
-      <li>Установи Python с <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> (версия 3.10 или новее). На первом экране установщика обязательно поставь галочку «Add python.exe to PATH».</li>
-      <li>Открой командную строку (<code>Win+R</code> → <code>cmd</code>) и выполни: <code>pip install flet winsdk</code></li>
-      <li>Скачай файлы проекта с GitHub (кнопка «Code → Download ZIP»), распакуй и в командной строке перейди в папку проекта: <code>cd путь\к\папке\my_app</code></li>
-      <li>Запусти: <code>python main.py</code></li>
-    </ol>
-    <p class="note"><b>Куда сохраняются данные:</b> настройки, профиль и кэш лежат в папке <code>%APPDATA%\ContRolleR</code> — при обновлении или переносе на другой компьютер данные не теряются.</p>
-  </section>
+<h2>Если .exe не запускается: вариант с Python</h2>
+<p>Обычно он не нужен — архив уже содержит готовое приложение. Но если .exe заблокирован или не стартует, ContRolleR можно запустить из исходников:</p>
+<ol>
+<li>Установи Python с <a href="https://www.python.org/downloads/">python.org</a> (версия 3.10 или новее). На первом экране установщика обязательно поставь галочку «Add python.exe to PATH».</li>
+<li>Открой командную строку (Win+R → <code>cmd</code>) и выполни: <code>pip install flet winsdk</code></li>
+<li>Скачай файлы проекта с GitHub (кнопка «Code → Download ZIP»), распакуй и в командной строке перейди в папку проекта: <code>cd путь\к\папке\my_app</code></li>
+<li>Запусти: <code>python main.py</code></li>
+</ol>
+<div class="card"><p><b>Куда сохраняются данные:</b> настройки, профиль и кэш лежат в папке <code>%APPDATA%\ContRolleR</code> — при обновлении или переносе на другой компьютер данные не теряются.</p></div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    © 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a>
-  </div>
-</footer>
+<footer>© 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a></footer>
 </body>
 </html>

@@ -4,72 +4,123 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ContRolleR — игровой хаб для Windows</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Настольное приложение для Windows: библиотека Steam, музыка, погода, таймер и облачный профиль в одном окне.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%237c3aed%22/%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%2252%22%20height%3D%2252%22%20rx%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23c4b5fd%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2241%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2221%22%20font-weight%3D%22bold%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3ECRR%3C/text%3E%3C/svg%3E">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:#16111f;color:#e9e4f5;line-height:1.65;
+  min-height:100vh;position:relative;
+}
+/* узор + свечения */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.028) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.02) 0 1px, transparent 1px 26px);
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(700px 420px at 12% -5%, rgba(124,58,237,.20), transparent 65%),
+    radial-gradient(800px 500px at 95% 105%, rgba(168,85,247,.13), transparent 65%);
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(22,17,31,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.header-inner{max-width:1000px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;font-weight:700;font-size:1.15rem}
+.brand .logo{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 0 14px rgba(124,58,237,.45)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#cfc7e6;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:.92rem;transition:.2s}
+nav a:hover{color:#fff;background:rgba(124,58,237,.22)}
+nav a.active{color:#fff;background:rgba(124,58,237,.3)}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:44px 22px 30px}
+h1{font-size:2rem;line-height:1.25;margin-bottom:10px}
+h1 .accent{color:#a78bfa}
+.sub{color:#b6adc9;font-size:1.05rem;margin-bottom:26px}
+h2{font-size:1.4rem;margin:38px 0 14px;color:#fff}
+h3{font-size:1.06rem;margin:0 0 8px;color:#c4b5fd}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px 24px;margin-bottom:16px}
+.card p{color:#d8d2e8}
+p{margin:0 0 12px;color:#d8d2e8}
+ul,ol{margin:0 0 14px 22px}
+li{margin-bottom:8px;color:#d8d2e8}
+b{color:#fff}
+a{color:#b9a4f5}
+a:hover{color:#d4c6ff}
+code{background:rgba(124,58,237,.18);border:1px solid rgba(124,58,237,.25);border-radius:6px;padding:2px 7px;font-size:.9em;font-family:Consolas,monospace;color:#d9ccff}
+.btn-wrap{text-align:center;margin:30px 0}
+.btn{
+  display:inline-block;padding:16px 34px;border-radius:12px;text-decoration:none;
+  font-size:1.12rem;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,#7c3aed,#a855f7);
+  box-shadow:0 6px 24px rgba(124,58,237,.4);
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,58,237,.55)}
+.btn small{display:block;font-weight:400;font-size:.8rem;opacity:.85;margin-top:4px}
+.note{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:16px 20px;margin:18px 0}
+.note b{color:#fcd34d}
+.center{text-align:center;color:#b6adc9}
+footer{
+  position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.07);
+  padding:22px;text-align:center;color:#8f86a8;font-size:.88rem;
+}
+footer a{color:#b9a4f5;text-decoration:none}
+footer a:hover{color:#d4c6ff}
+@media(max-width:640px){
+  h1{font-size:1.5rem}
+  .header-inner{justify-content:center}
+  main{padding:30px 16px}
+}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <div class="logo">
-      <span class="logo-badge">CRR</span>
-      <span class="logo-text">ContRolleR</span>
-    </div>
-    <nav class="nav">
-      <a href="index.html" class="active">Главная</a>
-      <a href="download.html">Скачать</a>
-      <a href="privacy.html">Политика конфиденциальности</a>
-      <a href="terms.html">Условия использования</a>
-    </nav>
-  </div>
-</header>
+<header><div class="header-inner">
+<a class="brand" href="index.html"><span class="logo">CRR</span>ContRolleR</a>
+<nav>
+<a class="active" href="index.html">Главная</a>
+<a href="download.html">Скачать</a>
+<a href="privacy.html">Политика конфиденциальности</a>
+<a href="terms.html">Условия использования</a>
+</nav>
+</div></header>
 
-<main class="wrap page">
-  <section class="hero">
-    <h1>ContRolleR — <span class="accent">игровой хаб</span> для вашего ПК</h1>
-    <p class="sub">Настольное приложение для Windows, которое собирает всё игровое и музыкальное в одном окне: библиотека Steam с обложками и часами, управление музыкой, погода за окном и облачный профиль. Работает на компьютере, а не на телефоне.</p>
-    <p class="download-center">
-      <a class="btn btn-big" href="download.html">
-        Скачать для Windows<small>Бесплатно · Windows 10/11 · ~76 МБ</small>
-      </a>
-    </p>
-  </section>
+<main>
+<h1>ContRolleR — <span class="accent">игровой хаб</span> для вашего ПК</h1>
+<p class="sub">Настольное приложение для Windows, которое собирает всё игровое и музыкальное в одном окне: библиотека Steam с обложками и часами, управление музыкой, погода за окном и облачный профиль. Работает на компьютере, а не на телефоне.</p>
+<div class="btn-wrap"><a class="btn" href="download.html">Скачать для Windows<small>Бесплатно · Windows 10/11 · ~76 МБ</small></a></div>
 
-  <section class="section">
-    <h2>Что умеет ContRolleR</h2>
-    <div class="grid">
-      <div class="card"><h3>Библиотека Steam</h3><p>Приложение само находит Steam на компьютере и показывает все твои игры: обложки, наигранные часы, статус «установлена / не установлена». Запуск и установка — прямо из окна ContRolleR.</p></div>
-      <div class="card"><h3>Случайная игра</h3><p>Не знаешь, во что поиграть? Одна кнопка — и приложение выбирает игру из твоей библиотеки за тебя. Не подошла — жми «Другая».</p></div>
-      <div class="card"><h3>Музыка</h3><p>Видно, что играет прямо сейчас (Яндекс Музыка и другие плееры), и можно управлять воспроизведением — пауза, вперёд, назад — не переключая окна.</p></div>
-      <div class="card"><h3>Погода</h3><p>Актуальная погода на отдельной вкладке: температура, осадки и прогноз, чтобы спланировать день.</p></div>
-      <div class="card"><h3>Друзья</h3><p>Ближайший круг: кто в сети и чем занят — без лишних окон и уведомлений.</p></div>
-      <div class="card"><h3>Таймер</h3><p>Встроенный таймер сессии: засекай время игры или работы и не теряй счёт.</p></div>
-      <div class="card"><h3>Аккаунт и облако</h3><p>Вход через Google или Яндекс, аватар и профиль. Прогресс (профиль и выбранная тема) сохраняется в облако — на другом компьютере всё откроется как дома.</p></div>
-      <div class="card"><h3>Темы оформления</h3><p>Девять палитр — от классической тёмной до переливающейся RGB, Огня, Льда, Изумруда, Заката и Авроры. Тема применяется сразу и сохраняется.</p></div>
-      <div class="card"><h3>Обновления</h3><p>Приложение само сообщает о новых версиях — ничего искать и переустанавливать не нужно.</p></div>
-    </div>
-  </section>
+<h2>Что умеет ContRolleR</h2>
+<div class="card"><h3>Библиотека Steam</h3><p>Приложение само находит Steam на компьютере и показывает все твои игры: обложки, наигранные часы, статус «установлена / не установлена». Запуск и установка — прямо из окна ContRolleR.</p></div>
+<div class="card"><h3>Случайная игра</h3><p>Не знаешь, во что поиграть? Одна кнопка — и приложение выбирает игру из твоей библиотеки за тебя. Не подошла — жми «Другая».</p></div>
+<div class="card"><h3>Музыка</h3><p>Видно, что играет прямо сейчас (Яндекс Музыка и другие плееры), и можно управлять воспроизведением — пауза, вперёд, назад — не переключая окна.</p></div>
+<div class="card"><h3>Погода</h3><p>Актуальная погода на отдельной вкладке: температура, осадки и прогноз, чтобы спланировать день.</p></div>
+<div class="card"><h3>Друзья</h3><p>Ближайший круг: кто в сети и чем занят — без лишних окон и уведомлений.</p></div>
+<div class="card"><h3>Таймер</h3><p>Встроенный таймер сессии: засекай время игры или работы и не теряй счёт.</p></div>
+<div class="card"><h3>Аккаунт и облако</h3><p>Вход через Google или Яндекс, аватар и профиль. Прогресс (профиль и выбранная тема) сохраняется в облако — на другом компьютере всё откроется как дома.</p></div>
+<div class="card"><h3>Темы оформления</h3><p>Девять палитр — от классической тёмной до переливающейся RGB, Огня, Льда, Изумруда, Заката и Авроры. Тема применяется сразу и сохраняется.</p></div>
+<div class="card"><h3>Обновления</h3><p>Приложение само сообщает о новых версиях — ничего искать и переустанавливать не нужно.</p></div>
 
-  <section class="section">
-    <h2>Чем помогает</h2>
-    <ul class="bullets">
-      <li><b>Одно окно вместо десяти</b> — библиотека игр, музыка, погода и таймер больше не разбросаны по вкладкам браузера и отдельным программам — всё собрано в одном хабе.</li>
-      <li><b>Решает «во что поиграть»</b> — кнопка случайной игры выбирает из твоей же библиотеки — никакой прокрутки списка в поисках варианта.</li>
-      <li><b>Бережёт время на входе</b> — профиль, тема и настройки подтягиваются из облака, поэтому на новом компьютере ContRolleR выглядит как дома за пару секунд.</li>
-      <li><b>Не мешает игре</b> — работает на компьютере, а не на телефоне: запуск и установка игр — в два клика, переключение музыки — без ухода из приложения.</li>
-      <li><b>Подстраивается под тебя</b> — девять тем оформления, включая живую RGB-палитру, — интерфейс остаётся приятным для глаз и днём, и ночью.</li>
-    </ul>
-  </section>
+<h2>Чем помогает</h2>
+<div class="card"><ul>
+<li><b>Одно окно вместо десяти</b> — библиотека игр, музыка, погода и таймер больше не разбросаны по вкладкам браузера и отдельным программам — всё собрано в одном хабе.</li>
+<li><b>Решает «во что поиграть»</b> — кнопка случайной игры выбирает из твоей же библиотеки — никакой прокрутки списка в поисках варианта.</li>
+<li><b>Бережёт время на входе</b> — профиль, тема и настройки подтягиваются из облака, поэтому на новом компьютере ContRolleR выглядит как дома за пару секунд.</li>
+<li><b>Не мешает игре</b> — работает на компьютере, а не на телефоне: запуск и установка игр — в два клика, переключение музыки — без ухода из приложения.</li>
+<li><b>Подстраивается под тебя</b> — девять тем оформления, включая живую RGB-палитру, — интерфейс остаётся приятным для глаз и днём, и ночью.</li>
+</ul></div>
 
-  <section class="cta">
-    <h2>Готов попробовать?</h2>
-    <p>Скачай архив, распакуй и запусти — установка не требуется.</p>
-    <a class="btn" href="download.html">Перейти к скачиванию</a>
-  </section>
+<h2>Готов попробовать?</h2>
+<p>Скачай архив, распакуй и запусти — установка не требуется.</p>
+<div class="btn-wrap"><a class="btn" href="download.html">Перейти к скачиванию</a></div>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    © 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a>
-  </div>
-</footer>
+<footer>© 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a></footer>
 </body>
 </html>
