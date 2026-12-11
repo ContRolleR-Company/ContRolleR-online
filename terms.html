@@ -1,83 +1,185 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Условия использования — ContRolleR</title> <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
-<link rel="apple-touch-icon" href="assets/logo.png">
-<link rel="stylesheet" href="styles.css"></head>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Условия использования — ContRolleR</title>
+<style>
+  :root{
+    --bg:#16111f;
+    --panel:#221a30;
+    --panel-2:#2a2038;
+    --border:rgba(255,255,255,.08);
+    --text:#e8e3f3;
+    --muted:#a99fc0;
+    --accent:#a06bff;
+    --accent-2:#7a4dff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',Inter,system-ui,-apple-system,Arial,sans-serif;
+    line-height:1.65;
+    min-height:100vh;
+    position:relative;
+  }
+  /* тихий узор: диагональная сетка */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 1px, transparent 1px 42px),
+      repeating-linear-gradient(25deg,  rgba(255,255,255,.025) 0 1px, transparent 1px 58px);
+  }
+  /* два мягких фиолетовых свечения */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(900px 480px at 12% -5%, rgba(160,107,255,.14), transparent 60%),
+      radial-gradient(1100px 560px at 88% 108%, rgba(122,77,255,.10), transparent 60%);
+  }
+  header{
+    position:sticky;top:0;z-index:10;
+    background:rgba(22,17,31,.85);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .head-in{
+    max-width:960px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+  .logo-badge{
+    font-weight:800;font-size:14px;letter-spacing:1px;color:#fff;
+    padding:7px 10px;border-radius:9px;
+    background:linear-gradient(135deg,#a06bff,#7a4dff);
+    box-shadow:0 0 18px rgba(160,107,255,.35);
+  }
+  .logo-name{font-weight:700;font-size:19px}
+  nav a{
+    color:var(--muted);text-decoration:none;font-size:15px;margin-left:18px;
+    padding-bottom:3px;border-bottom:1px dashed transparent;transition:.2s;
+  }
+  nav a:hover{color:#fff;border-bottom-color:var(--accent)}
+  .page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:40px 20px 60px}
+  h1{font-size:34px;line-height:1.25;margin-bottom:6px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{color:var(--muted);margin-bottom:28px}
+  section{
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px 26px;margin-bottom:18px;
+  }
+  section h2{font-size:20px;margin-bottom:10px;color:#fff}
+  section h2 .n{color:var(--accent);margin-right:8px}
+  p{margin:8px 0}
+  ul{margin:10px 0 4px 22px}
+  li{margin:7px 0}
+  code{
+    background:rgba(160,107,255,.12);
+    border:1px solid rgba(160,107,255,.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;color:#d9c8ff;
+  }
+  a{color:#c9b4ff}
+  footer{
+    position:relative;z-index:1;
+    border-top:1px solid var(--border);
+    padding:22px 20px 34px;text-align:center;color:var(--muted);font-size:14px;
+  }
+  footer a{color:var(--muted);margin:0 6px}
+  footer a:hover{color:#fff}
+  @media(max-width:600px){
+    h1{font-size:27px}
+    nav a{margin-left:12px;font-size:14px}
+    section{padding:18px 18px}
+  }
+</style>
+</head>
 <body>
+
 <header>
-  <div class="brand">
-    <img src="assets/logo.png" alt="CRR" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
-    <span class="brand-fallback">CRR</span>
-    ContRolleR
+  <div class="head-in">
+    <a class="logo" href="index.html"><span class="logo-badge">CRR</span><span class="logo-name">ContRolleR</span></a>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="download.html">Скачать</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="terms.html">Условия использования</a>
+    </nav>
   </div>
-  <nav>
-    <a href="index.html">Главная</a>
-    <a href="download.html">Скачать</a>
-    <a href="privacy.html">Политика конфиденциальности</a>
-    <a href="terms.html">Условия использования</a>
-  </nav>
 </header>
-<main>
 
-<div class="doc page">
-  <h1>Условия использования</h1>
-  <p class="meta">Действуют с 10 декабря 2026 года</p>
+<main class="page">
 
-  <h2>1. Что такое ContRolleR</h2>
-  <p>ContRolleR — бесплатное настольное приложение для Windows, объединяющее библиотеку Steam,
-     музыкальные функции, погоду, таймер и облачный профиль в одном окне. Скачивая и запуская
-     приложение, вы соглашаетесь с настоящими условиями.</p>
+  <h1>Условия <em>использования</em></h1>
+  <p class="sub">Действуют с 10 декабря 2026 года</p>
 
-  <h2>2. Лицензия</h2>
-  <ul>
-    <li>Приложение предоставляется бесплатно для личного, некоммерческого использования.</li>
-    <li>Разрешается устанавливать приложение на неограниченное число собственных компьютеров и передавать
-        его знакомым, пока распространение остаётся бесплатным и сопровождается ссылкой на оригинальный релиз.</li>
-    <li>Запрещается продавать приложение, выдавать его за собственную разработку, а также встраивать
-        в платные сборки без разрешения автора.</li>
-  </ul>
+  <section>
+    <h2><span class="n">1.</span>Что такое ContRolleR</h2>
+    <p>ContRolleR — бесплатное настольное приложение для Windows, объединяющее библиотеку Steam, музыкальные функции, погоду, таймер и облачный профиль в одном окне. Скачивая и запуская приложение, вы соглашаетесь с настоящими условиями.</p>
+  </section>
 
-  <h2>3. Ключ Steam Web API</h2>
-  <p>Вы используете собственный ключ API (или собственный SteamID), полученный на
-     steamcommunity.com/dev/apikey. Ответственность за сохранность ключа — на вас:
-     не публикуйте его и не передавайте другим. Если ключ засветился, отзовите его кнопкой
-     Regenerate на той же странице Steam. Приложение не продаёт и не передаёт ваш ключ третьим лицам.</p>
+  <section>
+    <h2><span class="n">2.</span>Лицензия</h2>
+    <ul>
+      <li>Приложение предоставляется бесплатно для личного, некоммерческого использования.</li>
+      <li>Разрешается устанавливать приложение на неограниченное число собственных компьютеров и передавать его знакомым, пока распространение остаётся бесплатным и сопровождается ссылкой на оригинальный релиз.</li>
+      <li>Запрещается продавать приложение, выдавать его за собственную разработку, а также встраивать в платные сборки без разрешения автора.</li>
+    </ul>
+  </section>
 
-  <h2>4. Облачные сервисы и аккаунты</h2>
-  <p>Вход через Яндекс и Google, а также облачное сохранение выполняются через ваши личные аккаунты.
-     Вы отвечаете за соблюдение правил этих сервисов и за то, кому разрешаете доступ.
-     Отозвать доступ можно в любой момент в настройках Яндекс ID или аккаунта Google.</p>
+  <section>
+    <h2><span class="n">3.</span>Ключ Steam Web API</h2>
+    <p>Вы используете собственный ключ API (или собственный SteamID), полученный на <a href="https://steamcommunity.com/dev/apikey">steamcommunity.com/dev/apikey</a>. Ответственность за сохранность ключа — на вас: не публикуйте его и не передавайте другим. Если ключ засветился, отзовите его кнопкой Regenerate на той же странице Steam. Приложение не продаёт и не передаёт ваш ключ третьим лицам.</p>
+  </section>
 
-  <h2>5. Обновления</h2>
-  <p>Приложение проверяет наличие новых версий через GitHub Releases. Установка обновлений
-     добровольна; обновление может изменять или удалять отдельные функции.</p>
+  <section>
+    <h2><span class="n">4.</span>Облачные сервисы и аккаунты</h2>
+    <p>Вход через Яндекс и Google, а также облачное сохранение выполняются через ваши личные аккаунты. Вы отвечаете за соблюдение правил этих сервисов и за то, кому разрешаете доступ. Отозвать доступ можно в любой момент в настройках Яндекс ID или аккаунта Google.</p>
+  </section>
 
-  <h2>6. Отказ от гарантий</h2>
-  <p>Приложение предоставляется «как есть», без каких-либо гарантий. Мы не гарантируем
-     бесперебойную работу внешних сервисов (Steam, облачных хранилищ, сервиса погоды) и не несём
-     ответственности за возможные сбои, потерю кэша или данных в сторонних сервисах.</p>
+  <section>
+    <h2><span class="n">5.</span>Обновления</h2>
+    <p>Приложение проверяет наличие новых версий через GitHub Releases. Установка обновлений добровольна; обновление может изменять или удалять отдельные функции.</p>
+  </section>
 
-  <h2>7. Ограничение ответственности</h2>
-  <p>В пределах, допускаемых законом, автор не отвечает за прямой или косвенный ущерб, возникший
-     в связи с использованием или невозможностью использования приложения.</p>
+  <section>
+    <h2><span class="n">6.</span>Отказ от гарантий</h2>
+    <p>Приложение предоставляется «как есть», без каких-либо гарантий. Мы не гарантируем бесперебойную работу внешних сервисов (Steam, облачных хранилищ, сервиса погоды) и не несём ответственности за возможные сбои, потерю кэша или данных в сторонних сервисах.</p>
+  </section>
 
-  <h2>8. Не аффилированность</h2>
-  <p>ContRolleR не связан с Valve, Steam, Яндексом, Google и иными упомянутыми компаниями.
-     Названия продуктов и сервисов принадлежат их владельцам.</p>
+  <section>
+    <h2><span class="n">7.</span>Ограничение ответственности</h2>
+    <p>В пределах, допускаемых законом, автор не отвечает за прямой или косвенный ущерб, возникший в связи с использованием или невозможностью использования приложения.</p>
+  </section>
 
-  <h2>9. Прекращение использования</h2>
-  <p>Вы можете перестать пользоваться приложением в любой момент, просто удалив его и папку
-     локальных данных <code>%APPDATA%\ContRolleR</code>. При серьёзном нарушении этих условий
-     право на использование может быть прекращено.</p>
+  <section>
+    <h2><span class="n">8.</span>Не аффилированность</h2>
+    <p>ContRolleR не связан с Valve, Steam, Яндексом, Google и иными упомянутыми компаниями. Названия продуктов и сервисов принадлежат их владельцам.</p>
+  </section>
 
-  <h2>10. Изменения условий</h2>
-  <p>Актуальная редакция всегда доступна на этой странице; продолжение использования после
-     обновления означает согласие с новой редакцией.</p>
+  <section>
+    <h2><span class="n">9.</span>Прекращение использования</h2>
+    <p>Вы можете перестать пользоваться приложением в любой момент, просто удалив его и папку локальных данных <code>%APPDATA%\ContRolleR</code>. При серьёзном нарушении этих условий право на использование может быть прекращено.</p>
+  </section>
 
-  <h2>11. Контакты</h2>
-  <p>Вопросы по условиям: <b>controllercompany@gmail.com</b>.</p>
-</div>
+  <section>
+    <h2><span class="n">10.</span>Изменения условий</h2>
+    <p>Актуальная редакция всегда доступна на этой странице; продолжение использования после обновления означает согласие с новой редакцией.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">11.</span>Контакты</h2>
+    <p>Вопросы по условиям: <a href="mailto:controllercompany@gmail.com">controllercompany@gmail.com</a>.</p>
+  </section>
+
 </main>
-<footer>© 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a></footer>
-</body></html>
+
+<footer>
+  © 2026 ContRolleR · Игровой хаб для Windows · <a href="privacy.html">Политика</a> · <a href="terms.html">Условия</a>
+</footer>
+
+</body>
+</html>
